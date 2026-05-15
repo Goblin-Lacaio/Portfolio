@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Jogo</title>
+    <style>
+body
+{
+    background-color: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* Classe para ocultar elementos */
+.hidden
+{
+    display: none;
+}
+</style>
+<script>
+    let cave = false;
+    let florest = false;
+
+    let monsterType;
+    let localType;
+
+    function StartGame()
+    {
+        document.getElementById("adventureMusic").play();
+
+        document.getElementById("battle").classList.add("hidden")
+        document.getElementById("world").classList.add("hidden");
+        document.getElementById("monsterID").classList.add("hidden");
+        document.getElementById("backgroundID").src = "images/goodmorning.jpg";
+
+        document.getElementById("narration").textContent =
+        "Ao amanhecer você decide seguir na sua jornada, pensando qual caminho seguir";
+        
+        setTimeout(function()
+        {
+            document.getElementById("world").classList.remove("hidden")
+            document.getElementById("narration").innerHTML =
+            "A dúvida vem se deve:<br>Seguir pela caverna escura<br>Seguir pela floresta barulhenta";
+            document.getElementById("backgroundID").src = "images/estrada.jpg";    
+        }, 5000);
+    }
+
+    function SelectCave()
+    {
+        
+        document.getElementById("adventureMusic").pause();
+        document.getElementById("caveMusic").play();
+        document.getElementById("world").classList.add("hidden")
+        document.getElementById("backgroundID").src = "images/caverna.jpg";
+        document.getElementById("narration").innerHTML =
+            "caverna é fria, e menos com entrada iluminado, começo dela já é escuro, conforme você avança você depara com criatura horrivel";
+        
+        setTimeout(function()
+{
+    document.getElementById("narration").innerHTML =
+    "um monstro que lembra um urso vem até você querendo te devorar";
+
+    document.getElementById("backgroundID").classList.add("hidden");
+
+    document.getElementById("monsterID").classList.remove("hidden");
+
+    document.getElementById("monsterID").src = "images/bear.jpg";
+
+    document.getElementById("battle").classList.remove("hidden");
+
+    
+        document.getElementById("bearSFX").play();
+}, 5000);
+    }
+</script>
+</head>
+<body onload="StartGame()">
+    <p id="narration"></p>
+    <img src="" id="backgroundID" style="width: 500px;height: 500px;">
+    <img src="" id="monsterID" style="width: 500px;height: 500px;">
+    <div id="battle">
+        <button id="attack">Atacar</button>      
+        <button id="defend">Defender</button><br>
+        <button id="heal">Curar</button>     
+        <button id="run">Fugir</button>
+    </div>
+    <div id="world">
+        <button id="cave" onclick="SelectCave()">Caverna</button>
+        <button id="florest">Floresta</button>
+    </div>
+
+    <audio id="adventureMusic" src="audio/adventure.mp3"></audio>
+    <audio id="caveMusic" src="audio/mysterious.mp3"></audio>
+    <audio id="bearSFX" src="audio/bear.mp3"></audio>
+</body>
+</html>
